@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -version)",
+      "Bash(pdftotext \"C:\\\\Users\\\\DEEKSHITHA\\\\Downloads\\\\Java-Project.pdf\" -)",
+      "Bash(mvn -version)",
+      "Bash(service mysql *)",
+      "Bash(mysql --version)",
+      "Read(//c/Users/DEEKSHITHA/.m2/repository/**)",
+      "Read(//c/Users/DEEKSHITHA/.m2/**)",
+      "Read(//c/Program Files/MySQL/MySQL Server 8.0/lib/**)",
+      "Read(//c//**)",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysqladmin\" -uroot -p version)",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysql\" -uroot -e \"SELECT 1;\")",
+      "Bash(\"/c/Program Files/MySQL/MySQL Server 8.0/bin/mysqld\" --version)",
+      "Bash(net start *)"
+    ]
+  }
+}
