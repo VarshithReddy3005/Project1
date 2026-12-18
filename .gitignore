@@ -1,5 +1,6 @@
 # Compiled Maven artifacts and dependencies
 target/
+out/
 *.class
 
 # Secret database credentials and properties

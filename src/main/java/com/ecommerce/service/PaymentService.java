@@ -44,6 +44,34 @@ public class PaymentService {
         return paymentDAO.addPayment(payment);
     }
 
+    public boolean processUPI(int orderId, BigDecimal amount) {
+        return processUPI(orderId, amount, null);
+    }
+
+    public boolean processUPI(int orderId, BigDecimal amount, String upiId) {
+
+        if (orderId <= 0 || amount == null ||
+                amount.compareTo(BigDecimal.ZERO) <= 0) {
+            return false;
+        }
+        if (upiId != null && !upiId.trim().isEmpty()
+                && !upiId.trim().matches("^[a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+$")) {
+            return false;
+        }
+
+        Payment payment = new Payment();
+        payment.setOrderId(orderId);
+        payment.setPaymentMethod("UPI");
+        payment.setPaymentStatus("SUCCESS");
+        payment.setAmount(amount);
+        String ref = (upiId != null && !upiId.trim().isEmpty())
+                ? "UPI-" + orderId + "-" + upiId.trim()
+                : "UPI-" + orderId;
+        payment.setTransactionReference(ref);
+
+        return paymentDAO.addPayment(payment);
+    }
+
     public Payment getPayment(int orderId) {
         return paymentDAO.getPaymentByOrderId(orderId);
     }
